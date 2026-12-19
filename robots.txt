@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /sendmail
+
+Sitemap: https://jasakiriminternasional.id/sitemap.xml

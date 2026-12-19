@@ -13,7 +13,7 @@ return [
     'bcc' => [],
 
     // Spam protection
-    'rate_max'    => 5,     // attempts per IP ...
+    'rate_max'    => 20,    // attempts per IP (failed ones count too; an office can share one IP) ...
     'rate_window' => 3600,  // ... in this many seconds
     'min_seconds' => 3,     // a human needs at least this long to fill the form
     'rate_dir'    => __DIR__ . '/storage/ratelimit',

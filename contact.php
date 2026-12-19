@@ -26,7 +26,7 @@ require __DIR__ . '/partials/header.php';
 
           <div class="col-md-8" data-aos="fade-up" data-aos-delay="400">
             <h1 class="text-white font-weight-light text-uppercase font-weight-bold">Contact Us</h1>
-            <p class="breadcrumb-custom"><a href="index">Home</a> <span class="mx-2">&gt;</span> <span>Contact</span></p>
+            <p class="breadcrumb-custom"><a href="/">Home</a> <span class="mx-2">&gt;</span> <span>Contact</span></p>
           </div>
         </div>
       </div>
@@ -70,8 +70,8 @@ require __DIR__ . '/partials/header.php';
               </div>
               <!-- Honeypot: hidden from people, bots fill it in -->
               <div class="hp-field" aria-hidden="true">
-                <label for="website">Leave this empty</label>
-                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                <label for="hp_x7">Leave this empty</label>
+                <input type="text" id="hp_x7" name="hp_x7" tabindex="-1" autocomplete="off">
               </div>
               <div class="form-group">
                 <label class="text-black" for="captcha">Security question: what is <?= $question ?>? *</label>

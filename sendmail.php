@@ -29,9 +29,18 @@ function back(string $status, array $old = []): never
 }
 
 // Honeypot: humans never see this field. Pretend success so bots don't adapt.
-if (($_POST['website'] ?? '') !== '') back('sent');
+// Its name means nothing to autofill, so browsers and password managers leave it empty.
+if (($_POST['hp_x7'] ?? '') !== '') {
+    error_log('Contact form honeypot hit from ' . client_ip());
+    back('sent');
+}
 
-if (rate_limited(client_ip(), $cfg['rate_max'], $cfg['rate_window'], $cfg['rate_dir'])) back('limit', $f);
+// A broken storage folder must not stop real messages: the captcha still protects the form.
+try {
+    if (rate_limited(client_ip(), $cfg['rate_max'], $cfg['rate_window'], $cfg['rate_dir'])) back('limit', $f);
+} catch (RuntimeException $ex) {
+    error_log('Contact form rate limit skipped: ' . $ex->getMessage());
+}
 
 $answer = $_POST['captcha'] ?? '';
 if (!captcha_check(is_string($answer) ? $answer : '', $cfg['min_seconds'])) back('captcha', $f);

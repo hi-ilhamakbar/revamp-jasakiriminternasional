@@ -161,35 +161,6 @@ require __DIR__ . '/partials/header.php';
         <div class="row align-items-stretch">
           <div class="col-md-6 col-lg-4 mb-4 mb-lg-4">
             <div class="unit-4 d-flex">
-              <div class="unit-4-icon mr-4"><span class="text-primary flaticon-travel"></span></div>
-              <div>
-                <h3>Air Freight</h3>
-                <p>As a distinguished shipping and forwarding company, we specialize in expedited logistics by air, offering swift and efficient transport solutions tailored to meet the demands of our discerning clientele.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 mb-4 mb-lg-4">
-            <div class="unit-4 d-flex">
-              <div class="unit-4-icon mr-4"><span class="text-primary flaticon-sea-ship-with-containers"></span></div>
-              <div>
-                <h3>Ocean Freight</h3>
-                <p>As a leading shipping and forwarding company, our commitment to excellence extends to maritime logistics, providing reliable and cost-effective solutions for our clients through efficient cargo transport by sea.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 mb-4 mb-lg-4">
-            <div class="unit-4 d-flex">
-              <div class="unit-4-icon mr-4"><span class="text-primary flaticon-frontal-truck"></span></div>
-              <div>
-                <h3>Ground Shipping</h3>
-                <p>As a premier shipping and forwarding company, our comprehensive services extend to ground logistics, ensuring secure and timely transport of goods via our dedicated fleet of trucks for the utmost satisfaction of our valued clientele.</p>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-md-6 col-lg-4 mb-4 mb-lg-4">
-            <div class="unit-4 d-flex">
               <div class="unit-4-icon mr-4"><span class="text-primary flaticon-barn"></span></div>
               <div>
                 <h3>Warehousing</h3>

@@ -1,7 +1,7 @@
 <?php
 $title = 'Privacy Policy — PT Shiro Xpress International';
 $description = 'Kebijakan privasi PT Shiro Xpress International: data apa yang kami catat saat Anda membuka website atau mengirim pesan, untuk apa, dan berapa lama.';
-$active = '';
+$active = 'privacy';
 require __DIR__ . '/partials/header.php';
 ?>
 
@@ -10,7 +10,7 @@ require __DIR__ . '/partials/header.php';
         <div class="row align-items-center justify-content-center text-center">
           <div class="col-md-8" data-aos="fade-up" data-aos-delay="400">
             <h1 class="text-white font-weight-light text-uppercase font-weight-bold">Kebijakan Privasi</h1>
-            <p class="breadcrumb-custom"><a href="index">Home</a> <span class="mx-2">&gt;</span> <span>Privacy Policy</span></p>
+            <p class="breadcrumb-custom"><a href="/">Home</a> <span class="mx-2">&gt;</span> <span>Privacy Policy</span></p>
           </div>
         </div>
       </div>
