@@ -1,0 +1,7 @@
+config.php
+storage/ratelimit/
+error_log
+.DS_Store
+.ftpquota
+storage/visits/
+storage/geoip/*.mmdb
