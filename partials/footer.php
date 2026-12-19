@@ -27,7 +27,7 @@
           <div class="col-md-12">
             <div class="border-top pt-4">
               <p>Copyright &copy; <?= date('Y') ?> PT. Shiro Xpress International | Member of GDX Group. All rights reserved.</p>
-              <a href="https://jasatiketmurah.com" target="_blank" rel="noopener" class="px-3"><img src="images/jtm.png" alt="Jasa Tiket Murah" width="60" class="img-fluid mb-3"></a>
+              <a href="https://jasatiketmurah.com" target="_blank" rel="noopener" class="px-3"><img src="images/jtm.png" alt="Jasatiketmurah.com" height="40" class="footer-logo mb-3"></a>
               <a href="https://jasakiriminternasional.id" target="_blank" rel="noopener" class="px-3"><img src="images/sxi.png" alt="Shiro Xpress International" width="60" class="img-fluid mb-3"></a>
               <a href="https://coco-indonesia.co" target="_blank" rel="noopener" class="px-3"><img src="images/coco.png" alt="Coco Indonesia" width="60" class="img-fluid mb-3"></a>
             </div>
