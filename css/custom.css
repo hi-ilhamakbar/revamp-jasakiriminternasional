@@ -1,0 +1,38 @@
+/* Shiro Xpress brand layer on top of the template (style.css). */
+:root { --brand: #056eb8; --brand-dark: #04548f; --ink: #1d2733; }
+
+body { font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #4a5563; font-weight: 400; }
+.unit-4 h3, .contact-form h2, .text-black { color: var(--ink) !important; }
+.breadcrumb-custom a { color: #fff; text-decoration: underline; }
+
+/* Header: white bar so the blue logo reads clearly */
+.site-navbar { position: sticky; top: 0; background: #fff; box-shadow: 0 2px 12px rgba(16, 38, 64, .08); }
+.site-navbar .site-navigation .site-menu > li > a { color: var(--ink); font-weight: 600; letter-spacing: .05em; }
+.site-navbar .site-navigation .site-menu > li > a:hover,
+.site-navbar .site-navigation .site-menu .active > a { color: var(--brand); }
+.site-menu-toggle { color: var(--ink); }
+.site-logo-link img { height: 48px; width: auto; }
+
+/* Hero: brand-tinted overlay */
+.site-blocks-cover.overlay:before { background: linear-gradient(120deg, rgba(4, 40, 80, .85), rgba(5, 110, 184, .55)); }
+.hero-lead { font-size: 1.15rem; opacity: .9; }
+
+/* Buttons and cards: softer corners */
+.btn { border-radius: 6px; letter-spacing: .08em; font-weight: 600; }
+.btn.btn-primary:hover { border-color: var(--brand) !important; color: var(--brand) !important; }
+.site-blocks-cover .btn.btn-primary:hover, .free-quote .btn.btn-primary:hover { border-color: #fff !important; color: #fff !important; }
+.feature-1, .free-quote, .feature-3 { color: rgba(255, 255, 255, .85); }
+.overlap-section { border-radius: 10px; overflow: hidden; box-shadow: 0 20px 40px rgba(16, 38, 64, .18); }
+.free-quote { background: var(--ink) !important; }
+.unit-4 { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 4px 18px rgba(16, 38, 64, .06); height: 100%; }
+.bg-light { background: #f4f7fb !important; }
+
+/* Contact form */
+.form-control { border-radius: 6px; }
+.contact-form, .site-section.bg-light .bg-white { border-radius: 10px; box-shadow: 0 4px 18px rgba(16, 38, 64, .06); }
+.captcha-input { max-width: 120px; }
+.hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Footer */
+.site-footer { background: #0f1c2b; }
+.footer-logo { background: #fff; padding: 6px 10px; border-radius: 6px; height: 40px; width: auto; }

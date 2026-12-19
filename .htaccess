@@ -1,9 +1,17 @@
+Options -Indexes
 RewriteEngine On
- 
+
+# Always HTTPS, files included
 RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-RewriteCond %{REQUEST_FILENAME} !-f
- 
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# The old quote thank-you page is gone
+RewriteRule ^emailsuccess(\.php)?$ /contact [L,R=301]
 
+# Internal files are never served
+RewriteRule ^(lib|partials|storage|librarysmtp|scss|tests)/ - [F,L]
+RewriteRule ^(config(\.example)?\.php|error_log)$ - [F,L]
+
+# Pretty URLs: /contact -> contact.php
+RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^([^\.]+)$ $1.php [NC,L]

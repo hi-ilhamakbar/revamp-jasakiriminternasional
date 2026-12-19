@@ -1,89 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Logistics &mdash; Colorlib Website Template</title>
-    <link rel="icon" type="image/x-icon" href="/ico/favicon.ico">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,700,900|Display+Playfair:200,300,400,700"> 
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
-    <link rel="stylesheet" href="css/jquery-ui.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-
-    <link rel="stylesheet" href="css/bootstrap-datepicker.css">
-
-    <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
-
-    <link rel="icon" type="image/x-icon" href="ico/favicon.ico">
-
-    <link rel="stylesheet" href="css/aos.css">
-
-    <link rel="stylesheet" href="css/style.css">
-    
-  </head>
-  <body>
-  
-  <div class="site-wrap">
-
-    <div class="site-mobile-menu">
-      <div class="site-mobile-menu-header">
-        <div class="site-mobile-menu-close mt-3">
-          <span class="icon-close2 js-menu-toggle"></span>
-        </div>
-      </div>
-      <div class="site-mobile-menu-body"></div>
-    </div>
-    
-    <header class="site-navbar py-3" role="banner">
-
-      <div class="container">
-        <div class="row align-items-center">
-          
-          <div class="col-11 col-xl-2">
-            <h1 class="mb-0"><a href="index" class="text-white h2 mb-0">Logistics</a></h1>
-          </div>
-          <div class="col-12 col-md-10 d-none d-xl-block">
-            <nav class="site-navigation position-relative text-right" role="navigation">
-
-              <ul class="site-menu js-clone-nav mx-auto d-none d-lg-block">
-                <li><a href="index">Home</a></li>
-                <li><a href="about">About Us</a></li>
-                <!-- <li class="has-children">
-                  <a href="services">Services</a>
-                  <ul class="dropdown">
-                    <li><a href="#">Air Freight</a></li>
-                    <li><a href="#">Ocean Freight</a></li>
-                    <li><a href="#">Ground Shipping</a></li>
-                    <li><a href="#">Warehousing</a></li>
-                    <li><a href="#">Storage</a></li>
-                  </ul>
-                </li> -->
-                <li><a href="services">Services</a></li>
-                <!-- <li><a href="industries">Industries</a></li>
-                <li><a href="blog">Blog</a></li> -->
-                <li class="active"><a href="contact">Contact</a></li>
-              </ul>
-            </nav>
-          </div>
-
-
-          <div class="d-inline-block d-xl-none ml-md-0 mr-auto py-3" style="position: relative; top: 3px;"><a href="#" class="site-menu-toggle js-menu-toggle text-white"><span class="icon-menu h3"></span></a></div>
-
-          </div>
-
-        </div>
-      </div>
-      
-    </header>
-
+<?php
+require __DIR__ . '/lib/spam_guard.php';
+guard_session();
+$question = captcha_new();
+$old = $_SESSION['old'] ?? [];
+unset($_SESSION['old']);
+$v = fn($k) => htmlspecialchars($old[$k] ?? '', ENT_QUOTES, 'UTF-8');
+$notices = [
+    'sent'    => ['success', 'Thank you! Your message has been sent. Our team will contact you soon.'],
+    'captcha' => ['danger', 'The answer to the security question was wrong, or the form was sent too fast. Please try again.'],
+    'invalid' => ['danger', 'Please fill in your name, a valid email, a subject and a message of at least 10 characters.'],
+    'limit'   => ['warning', 'Too many messages from your connection. Please wait an hour, or call or email us directly.'],
+    'error'   => ['danger', 'Sorry, your message could not be sent because of a server problem. Please call or email us directly.'],
+];
+$notice = $notices[$_GET['status'] ?? ''] ?? null;
+$title = 'Contact — PT Shiro Xpress International';
+$description = 'Hubungi PT Shiro Xpress International untuk penawaran harga kirim internasional. Phone, email and contact form.';
+$active = 'contact';
+require __DIR__ . '/partials/header.php';
+?>
   
 
-    <div class="site-blocks-cover inner-page-cover overlay" style="background-image: url(images/hero_bg_1.jpg);" data-aos="fade" data-stellar-background-ratio="0.5">
+    <div class="site-blocks-cover inner-page-cover overlay" style="background-image: url(images/hero_bg_1.jpg);" data-aos="fade">
       <div class="container">
         <div class="row align-items-center justify-content-center text-center">
 
@@ -103,52 +40,45 @@
 
             
 
-            <!-- <form action="#" class="p-5 bg-white" method="post" action="mailto:cs@jasakiriminternasional.id">
-             
+            <form id="form" action="sendmail" method="post" class="p-4 p-md-5 bg-white contact-form">
+              <h2 class="h4 text-black mb-4">Send us a message</h2>
+              <?php if ($notice): ?>
+              <div class="alert alert-<?= $notice[0] ?>" role="alert"><?= $notice[1] ?></div>
+              <?php endif; ?>
 
               <div class="row form-group">
                 <div class="col-md-6 mb-3 mb-md-0">
-                  <label class="text-black" for="fname">First Name</label>
-                  <input type="text" id="fname" class="form-control" required>
+                  <label class="text-black" for="name">Name *</label>
+                  <input type="text" id="name" name="name" class="form-control" maxlength="100" required value="<?= $v('name') ?>">
                 </div>
                 <div class="col-md-6">
-                  <label class="text-black" for="lname">Last Name</label>
-                  <input type="text" id="lname" class="form-control" required>
+                  <label class="text-black" for="tel">Phone / WhatsApp</label>
+                  <input type="tel" id="tel" name="tel" class="form-control" maxlength="30" value="<?= $v('tel') ?>">
                 </div>
               </div>
-
-              <div class="row form-group">
-                
-                <div class="col-md-12">
-                  <label class="text-black" for="email">Email</label> 
-                  <input type="email" id="email" class="form-control" required>
-                </div>
+              <div class="form-group">
+                <label class="text-black" for="email">Email *</label>
+                <input type="email" id="email" name="email" class="form-control" maxlength="150" required value="<?= $v('email') ?>">
               </div>
-
-              <div class="row form-group">
-                
-                <div class="col-md-12">
-                  <label class="text-black" for="subject">Subject</label> 
-                  <input type="subject" id="subject" class="form-control" required>
-                </div>
+              <div class="form-group">
+                <label class="text-black" for="subject">Subject *</label>
+                <input type="text" id="subject" name="subject" class="form-control" maxlength="150" required value="<?= $v('subject') ?>" placeholder="e.g. Quote: 50 kg Jakarta to Tokyo by air">
               </div>
-
-              <div class="row form-group">
-                <div class="col-md-12">
-                  <label class="text-black" for="message">Message</label> 
-                  <textarea name="message" id="message" cols="30" rows="7" class="form-control" placeholder="Write your notes or questions here..." required></textarea>
-                </div>
+              <div class="form-group">
+                <label class="text-black" for="message">Message *</label>
+                <textarea id="message" name="message" rows="6" class="form-control" minlength="10" maxlength="5000" required placeholder="What do you ship, its weight and size, from where and to where?"><?= $v('message') ?></textarea>
               </div>
-
-              <div class="row form-group">
-                <div class="col-md-12">
-                  <input type="submit" value="Send Message" class="btn btn-primary py-2 px-4 text-white">
-                </div>
+              <!-- Honeypot: hidden from people, bots fill it in -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Leave this empty</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
               </div>
-
-  
-            </form> -->
-            <script type="text/javascript" src="https://form.jotform.com/jsform/233220827657054"></script>
+              <div class="form-group">
+                <label class="text-black" for="captcha">Security question: what is <?= $question ?>? *</label>
+                <input type="text" id="captcha" name="captcha" class="form-control captcha-input" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" required autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn-primary py-2 px-4 text-white">Send Message</button>
+            </form>
           </div>
           <div class="col-md-5">
             
@@ -157,110 +87,21 @@
               <p class="mb-4">50, Mayjend Sutoyo, Central Java - Indonesia 50514</p>
 
               <p class="mb-0 font-weight-bold">Phone</p>
-              <p class="mb-4"><a href="#">+62 851 59 670113</a></p>
+              <p class="mb-4"><a href="tel:+6285159670113">+62 851 5967 0113</a></p>
 
               <p class="mb-0 font-weight-bold">Email Address</p>
-              <p class="mb-0"><a href="#">cs@jasakiriminternasional.id</a></p>
+              <p class="mb-0"><a href="mailto:cs@jasakiriminternasional.id">cs@jasakiriminternasional.id</a></p>
 
             </div>
             
             <div class="p-4 mb-3 bg-white">
               <h3 class="h5 text-black mb-3">More Info</h3>
-              <p align="justify">As a dedicated shipping and forwarding company, we provide round-the-clock service, ensuring seamless support and reliability for our valued customers.</p>
-              <!-- <p><a href="#" class="btn btn-primary px-4 py-2 text-white">Learn More</a></p> -->
+              <p>As a dedicated shipping and forwarding company, we provide round-the-clock service, ensuring seamless support and reliability for our valued customers.</p>
             </div>
 
           </div>
         </div>
       </div>
     </div>
-    
-    <footer class="site-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-9">
-            <div class="row">
-              <div class="col-md-3">
-                <h2 class="footer-heading mb-4">Quick Links</h2>
-                <ul class="list-unstyled">
-                  <li><a href="about">About Us</a></li>
-                  <li><a href="services">Services</a></li>
-                  <li><a href="contact">Contact Us</a></li>
-                </ul>
-              </div>
-              <div class="col-md-3">
-                <h2 class="footer-heading mb-4">Products</h2>
-                <ul class="list-unstyled">
-                  <li><a href="about">About Us</a></li>
-                  <li><a href="services">Services</a></li>
-                  <li><a href="contact">Contact Us</a></li>
-                </ul>
-              </div>
-              <div class="col-md-3">
-                <h2 class="footer-heading mb-4">Features</h2>
-                <ul class="list-unstyled">
-                  <li><a href="about">About Us</a></li>
-                  <li><a href="services">Services</a></li>
-                  <li><a href="contact">Contact Us</a></li>
-                </ul>
-              </div>
-              <div class="col-md-3">
-                <h2 class="footer-heading mb-4">Follow Us</h2>
-                <a href="#" class="pl-0 pr-3"><span class="icon-facebook"></span></a>
-                <a href="#" class="pl-3 pr-3"><span class="icon-twitter"></span></a>
-                <a href="https://instagram.com/jasakiriminternasional" class="pl-3 pr-3"><span class="icon-instagram"></span></a>
-                <a href="#" class="pl-3 pr-3"><span class="icon-linkedin"></span></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-3">
-            <h2 class="footer-heading mb-4">Subscribe Newsletter</h2>
-            <form action="#" method="post">
-              <div class="input-group mb-3">
-                <input type="text" class="form-control border-secondary text-white bg-transparent" placeholder="Enter Email" aria-label="Enter Email" aria-describedby="button-addon2">
-                <div class="input-group-append">
-                  <button class="btn btn-primary text-white" type="button" id="button-addon2">Send</button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-        <div class="row pt-5 mt-5 text-center">
-          <div class="col-md-12">
-            <div class="border-top pt-5">
-            <p>
-            Copyright &copy;<script>document.write(new Date().getFullYear());</script> PT. Shiro Xpress International | Member of GDX Group. All rights reserved.
-            </p>
-            <a href="https://jasatiketmurah.com" target="_blank" class="pl-3 pr-3">
-                <img src="images/jtm.png" alt="Image" class="img-fluid mb-3">
-            </a>
-            <a href="https://jasakiriminternasional.id" target="_blank" class="pl-3 pr-3">
-                <img src="images/sxi.png" alt="Image" class="img-fluid mb-3">
-            </a>
-            <a href="https://coco-indonesia.co" target="_blank" class="pl-3 pr-3">
-                <img src="images/coco.png" alt="Image" class="img-fluid mb-3">
-            </a>
-            </div>
-          </div>
-          
-        </div>
-      </div>
-    </footer>
-  </div>
 
-  <script src="js/jquery-3.3.1.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/jquery-ui.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/jquery.countdown.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/bootstrap-datepicker.min.js"></script>
-  <script src="js/aos.js"></script>
-
-  <script src="js/main.js"></script>
-    
-  </body>
-</html>
+<?php require __DIR__ . '/partials/footer.php'; ?>
