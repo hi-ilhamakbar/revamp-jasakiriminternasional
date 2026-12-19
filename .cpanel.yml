@@ -3,7 +3,9 @@
 # Copies only what the site needs. config.php, storage/visits and storage/geoip on the server are never touched.
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/jasq4613/public_html
+    - export DEPLOYPATH=$HOME/public_html
+    # Stop before copying or deleting anything if $HOME is not the account's home folder
+    - test -n "$HOME" && test -d "$DEPLOYPATH"
     - /bin/mkdir -p $DEPLOYPATH/storage
     - /bin/cp index.php about.php services.php contact.php privacy.php sendmail.php config.example.php .htaccess robots.txt sitemap.xml $DEPLOYPATH/
     - /bin/cp -R css fonts ico images js lib librarysmtp partials $DEPLOYPATH/
