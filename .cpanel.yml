@@ -5,7 +5,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/jasq4613/public_html
     - /bin/mkdir -p $DEPLOYPATH/storage
-    - /bin/cp index.php about.php services.php contact.php privacy.php sendmail.php config.example.php .htaccess $DEPLOYPATH/
+    - /bin/cp index.php about.php services.php contact.php privacy.php sendmail.php config.example.php .htaccess robots.txt sitemap.xml $DEPLOYPATH/
     - /bin/cp -R css fonts ico images js lib librarysmtp partials $DEPLOYPATH/
     - /bin/cp storage/.htaccess $DEPLOYPATH/storage/
     # Files this version removed: cp does not delete, so remove them here
@@ -13,3 +13,5 @@ deployment:
     - /bin/rm -f $DEPLOYPATH/js/jquery-ui.js $DEPLOYPATH/js/popper.min.js $DEPLOYPATH/js/bootstrap.min.js $DEPLOYPATH/js/jquery.countdown.min.js $DEPLOYPATH/js/jquery.magnific-popup.min.js $DEPLOYPATH/js/bootstrap-datepicker.min.js $DEPLOYPATH/js/slick.min.js $DEPLOYPATH/js/mediaelement-and-player.min.js
     - /bin/rm -f $DEPLOYPATH/css/jquery-ui.css $DEPLOYPATH/css/magnific-popup.css $DEPLOYPATH/css/bootstrap-datepicker.css $DEPLOYPATH/css/mediaelementplayer.css
     - /bin/rm -f $DEPLOYPATH/images/person_1.jpg $DEPLOYPATH/images/person_2.jpg $DEPLOYPATH/images/person_3.jpg $DEPLOYPATH/images/person_4.jpg $DEPLOYPATH/images/person_5.jpg $DEPLOYPATH/images/person_6.jpg $DEPLOYPATH/images/blog_1.jpg $DEPLOYPATH/images/blog_2.jpg $DEPLOYPATH/images/hero_bg_2.jpg $DEPLOYPATH/images/hero_bg_3.jpg
+    - /bin/rm -rf $DEPLOYPATH/css/bootstrap $DEPLOYPATH/scss $DEPLOYPATH/fonts/icomoon/demo-files
+    - /bin/rm -f $DEPLOYPATH/fonts/icomoon/demo.html $DEPLOYPATH/fonts/icomoon/selection.json "$DEPLOYPATH/fonts/icomoon/Read Me.txt" $DEPLOYPATH/fonts/icomoon/fonts/icomoon.eot $DEPLOYPATH/fonts/icomoon/fonts/icomoon.svg $DEPLOYPATH/fonts/icomoon/fonts/icomoon.ttf $DEPLOYPATH/fonts/flaticon/font/flaticon.html $DEPLOYPATH/js/jquery.stellar.min.js

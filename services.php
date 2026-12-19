@@ -12,7 +12,7 @@ require __DIR__ . '/partials/header.php';
 
           <div class="col-md-8" data-aos="fade-up" data-aos-delay="400">
             <h1 class="text-white font-weight-light text-uppercase font-weight-bold">Our Services</h1>
-            <p class="breadcrumb-custom"><a href="index">Home</a> <span class="mx-2">&gt;</span> <span>Services</span></p>
+            <p class="breadcrumb-custom"><a href="/">Home</a> <span class="mx-2">&gt;</span> <span>Services</span></p>
           </div>
         </div>
       </div>

@@ -54,6 +54,7 @@ function log_visit(?string $dir = null, ?int $now = null): void
         $ip = $_SERVER['REMOTE_ADDR'] ?? '';
         $file = "$dir/" . date('Y-m-d', $now) . '.log';
         if (!is_file($file)) visit_purge($dir, VISIT_KEEP_DAYS, $now); // first visit of the day cleans up
+        if (is_file($file) && filesize($file) > 20_000_000) return; // a bot flood must not fill the disk
 
         $line = ['time' => date('c', $now), 'ip' => $ip] + geo_lookup($ip) + [
             'page' => mb_substr($_SERVER['REQUEST_URI'] ?? '', 0, 300),

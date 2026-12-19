@@ -3,8 +3,9 @@ date_default_timezone_set('Asia/Jakarta');
 require_once __DIR__ . '/../lib/visitor_log.php';
 log_visit();
 
-// Expects $title, $description, $active (index|about|services|contact) from the page.
+// Expects $title, $description, $active (the page name, e.g. index, about, privacy) from the page.
 $nav = ['index' => 'Home', 'about' => 'About Us', 'services' => 'Services', 'contact' => 'Contact'];
+$canonical = 'https://jasakiriminternasional.id/' . ($active === 'index' ? '' : $active);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,10 +14,11 @@ $nav = ['index' => 'Home', 'about' => 'About Us', 'services' => 'Services', 'con
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title><?= htmlspecialchars($title) ?></title>
     <meta name="description" content="<?= htmlspecialchars($description) ?>">
+    <link rel="canonical" href="<?= $canonical ?>">
     <link rel="icon" type="image/x-icon" href="ico/favicon.ico">
     <link rel="apple-touch-icon" href="ico/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,600,700&display=swap">
+    <link rel="stylesheet" href="fonts/poppins/poppins.css">
     <link rel="stylesheet" href="fonts/icomoon/style.css">
     <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
     <link rel="stylesheet" href="css/bootstrap.min.css">
@@ -43,13 +45,13 @@ $nav = ['index' => 'Home', 'about' => 'About Us', 'services' => 'Services', 'con
       <div class="container">
         <div class="row align-items-center">
           <div class="col-9 col-xl-3">
-            <a href="index" class="site-logo-link"><img src="images/logo.png" alt="Shiro Xpress International" height="48"></a>
+            <a href="/" class="site-logo-link"><img src="images/logo.png" alt="Shiro Xpress International" height="48"></a>
           </div>
           <div class="col-12 col-md-9 d-none d-xl-block">
             <nav class="site-navigation position-relative text-right" role="navigation">
               <ul class="site-menu js-clone-nav mx-auto d-none d-lg-block">
                 <?php foreach ($nav as $href => $label): ?>
-                <li<?= $href === $active ? ' class="active"' : '' ?>><a href="<?= $href ?>"><?= $label ?></a></li>
+                <li<?= $href === $active ? ' class="active"' : '' ?>><a href="<?= $href === 'index' ? '/' : $href ?>"><?= $label ?></a></li>
                 <?php endforeach; ?>
               </ul>
             </nav>
