@@ -78,6 +78,7 @@ require __DIR__ . '/partials/header.php';
                 <input type="text" id="captcha" name="captcha" class="form-control captcha-input" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" required autocomplete="off">
               </div>
               <button type="submit" class="btn btn-primary py-2 px-4 text-white">Send Message</button>
+              <p class="small text-muted mt-3 mb-0">By sending this form you agree to our <a href="privacy">privacy policy</a>.</p>
             </form>
           </div>
           <div class="col-md-5">

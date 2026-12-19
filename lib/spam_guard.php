@@ -45,6 +45,10 @@ function rate_limited(string $ip, int $max, int $window, string $dir): bool
     if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) {
         throw new RuntimeException("Cannot create rate limit dir $dir");
     }
+    // Drop other IPs' files once their window has passed, so nothing is kept longer than $window.
+    foreach (glob("$dir/*.json") ?: [] as $old) {
+        if (filemtime($old) < time() - $window) @unlink($old);
+    }
     $fh = fopen($dir . '/' . hash('sha256', $ip) . '.json', 'c+');
     if (!$fh) throw new RuntimeException('Cannot open rate limit file');
     flock($fh, LOCK_EX);

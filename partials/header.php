@@ -1,4 +1,8 @@
 <?php
+date_default_timezone_set('Asia/Jakarta');
+require_once __DIR__ . '/../lib/visitor_log.php';
+log_visit();
+
 // Expects $title, $description, $active (index|about|services|contact) from the page.
 $nav = ['index' => 'Home', 'about' => 'About Us', 'services' => 'Services', 'contact' => 'Contact'];
 ?>

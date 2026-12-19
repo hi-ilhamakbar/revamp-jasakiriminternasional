@@ -8,6 +8,10 @@ for ($i = 0; $i < 3; $i++) check(!rate_limited('1.2.3.4', 3, 60, $dir), "attempt
 check(rate_limited('1.2.3.4', 3, 60, $dir), '4th attempt blocked');
 check(!rate_limited('5.6.7.8', 3, 60, $dir), 'other IP not affected');
 
+touch("$dir/stale.json", time() - 120);
+rate_limited('9.9.9.9', 3, 60, $dir);
+check(!is_file("$dir/stale.json"), 'expired IP file deleted');
+
 $_SESSION = [];
 $q = captcha_new();
 [$a, $b] = array_map('intval', explode(' + ', $q));
