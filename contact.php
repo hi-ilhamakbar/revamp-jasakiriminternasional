@@ -40,7 +40,7 @@ require __DIR__ . '/partials/header.php';
 
             
 
-            <form id="form" action="sendmail" method="post" class="p-4 p-md-5 bg-white contact-form">
+            <form id="form" action="send-message" method="post" class="p-4 p-md-5 bg-white contact-form">
               <h2 class="h4 text-black mb-4">Send us a message</h2>
               <?php if ($notice): ?>
               <div class="alert alert-<?= $notice[0] ?>" role="alert"><?= $notice[1] ?></div>
